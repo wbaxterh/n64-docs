@@ -1,0 +1,463 @@
+/**
+ * N64.wasm — Retro IGN-era styling
+ * Dark, aggressive, late-90s internet vibes
+ * Think: IGN64.com circa 1999, GameFAQs dark mode, old Nintendo Power
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&display=swap');
+
+:root {
+  /* N64 button colors */
+  --n64-green: #00cc00;
+  --n64-red: #cc0000;
+  --n64-blue: #0066ff;
+  --n64-yellow: #ffcc00;
+  --n64-purple: #6600cc;
+  --n64-gray: #1a1a2e;
+  --n64-dark: #0d0d1a;
+  --n64-charcoal: #16213e;
+  --n64-glow: #00ff41;
+
+  /* Infima overrides */
+  --ifm-color-primary: #00ff41;
+  --ifm-color-primary-dark: #00e63a;
+  --ifm-color-primary-darker: #00d936;
+  --ifm-color-primary-darkest: #00b32d;
+  --ifm-color-primary-light: #1aff54;
+  --ifm-color-primary-lighter: #26ff5c;
+  --ifm-color-primary-lightest: #4dff78;
+
+  --ifm-background-color: #0d0d1a;
+  --ifm-font-family-base: 'JetBrains Mono', 'Courier New', monospace;
+  --ifm-heading-font-family: 'Orbitron', 'Press Start 2P', sans-serif;
+  --ifm-font-size-base: 15px;
+  --ifm-code-font-size: 90%;
+
+  --ifm-navbar-background-color: #0a0a14;
+  --ifm-navbar-shadow: 0 2px 0 var(--n64-green);
+  --ifm-footer-background-color: #050510;
+
+  --docusaurus-highlighted-code-line-bg: rgba(0, 255, 65, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #00ff41;
+  --ifm-color-primary-dark: #00e63a;
+  --ifm-color-primary-darker: #00d936;
+  --ifm-color-primary-darkest: #00b32d;
+  --ifm-color-primary-light: #1aff54;
+  --ifm-color-primary-lighter: #26ff5c;
+  --ifm-color-primary-lightest: #4dff78;
+  --ifm-background-color: #0d0d1a;
+  --ifm-background-surface-color: #12122a;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 255, 65, 0.15);
+}
+
+[data-theme='light'] {
+  --ifm-color-primary: #006622;
+  --ifm-color-primary-dark: #005c1f;
+  --ifm-color-primary-darker: #00571d;
+  --ifm-color-primary-darkest: #004718;
+  --ifm-color-primary-light: #007025;
+  --ifm-color-primary-lighter: #007527;
+  --ifm-color-primary-lightest: #00852c;
+  --ifm-background-color: #f0f0e8;
+  --ifm-font-family-base: 'JetBrains Mono', monospace;
+}
+
+/* ============================================
+   GLOBAL STYLES — RETRO TERMINAL VIBES
+   ============================================ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ifm-background-color);
+}
+
+[data-theme='dark'] body {
+  background: linear-gradient(180deg, #0d0d1a 0%, #0a0a14 50%, #050510 100%);
+  background-attachment: fixed;
+}
+
+/* Scanline overlay effect */
+[data-theme='dark'] .main-wrapper::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.03) 2px,
+    rgba(0, 0, 0, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* ============================================
+   NAVBAR — IGN-STYLE TOP BAR
+   ============================================ */
+
+.navbar {
+  border-bottom: 3px solid var(--n64-green);
+  background: linear-gradient(180deg, #0a0a14 0%, #12122a 100%) !important;
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.navbar__title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 14px;
+  color: var(--n64-green) !important;
+  text-shadow: 0 0 10px rgba(0, 255, 65, 0.5);
+}
+
+.navbar__link {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.navbar__link:hover {
+  color: var(--n64-yellow) !important;
+  text-shadow: 0 0 8px rgba(255, 204, 0, 0.5);
+}
+
+/* ============================================
+   HEADINGS — CHUNKY RETRO STYLE
+   ============================================ */
+
+h1 {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 1.8rem !important;
+  color: var(--n64-green) !important;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.3),
+               2px 2px 0 rgba(0, 100, 0, 0.5);
+  border-bottom: 3px double var(--n64-green);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.6 !important;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-weight: 900 !important;
+  color: var(--n64-yellow) !important;
+  text-shadow: 0 0 10px rgba(255, 204, 0, 0.2);
+  border-left: 4px solid var(--n64-yellow);
+  padding-left: 12px;
+  margin-top: 2.5rem;
+}
+
+h3 {
+  font-family: 'Orbitron', sans-serif !important;
+  font-weight: 700 !important;
+  color: var(--n64-blue) !important;
+  text-shadow: 0 0 8px rgba(0, 102, 255, 0.15);
+}
+
+h4 {
+  font-family: 'VT323', monospace !important;
+  font-size: 1.4rem !important;
+  color: var(--n64-red) !important;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* ============================================
+   SIDEBAR — FILE TREE AESTHETIC
+   ============================================ */
+
+.theme-doc-sidebar-container {
+  border-right: 2px solid var(--n64-green) !important;
+}
+
+[data-theme='dark'] .menu {
+  background: linear-gradient(180deg, #0a0a14, #0d0d1a);
+}
+
+.menu__link {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+  letter-spacing: 0.5px;
+}
+
+.menu__link--active {
+  color: var(--n64-green) !important;
+  border-left: 3px solid var(--n64-green);
+  background: rgba(0, 255, 65, 0.05);
+}
+
+.menu__list-item-collapsible .menu__link {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--n64-yellow) !important;
+}
+
+/* ============================================
+   CODE BLOCKS — TERMINAL GREEN
+   ============================================ */
+
+[data-theme='dark'] pre {
+  background: #0a0a0a !important;
+  border: 1px solid #1a3a1a;
+  border-left: 4px solid var(--n64-green);
+  box-shadow: 0 0 15px rgba(0, 255, 65, 0.05),
+              inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  background: rgba(0, 255, 65, 0.08);
+  border: 1px solid rgba(0, 255, 65, 0.15);
+  border-radius: 3px;
+  padding: 2px 6px;
+  color: var(--n64-green);
+}
+
+pre code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* ============================================
+   TABLES — IGN COMPARISON CHART STYLE
+   ============================================ */
+
+table {
+  border: 2px solid var(--n64-green) !important;
+  box-shadow: 0 0 10px rgba(0, 255, 65, 0.1);
+}
+
+th {
+  background: linear-gradient(180deg, #1a1a2e, #12122a) !important;
+  color: var(--n64-yellow) !important;
+  font-family: 'Orbitron', sans-serif !important;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid var(--n64-green) !important;
+}
+
+td {
+  border-color: rgba(0, 255, 65, 0.2) !important;
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+}
+
+tr:hover td {
+  background: rgba(0, 255, 65, 0.03) !important;
+}
+
+/* ============================================
+   ADMONITIONS — RETRO ALERT BOXES
+   ============================================ */
+
+.alert {
+  border-radius: 0 !important;
+  border-width: 2px !important;
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+}
+
+.alert--info {
+  border-color: var(--n64-blue) !important;
+  background: rgba(0, 102, 255, 0.05) !important;
+}
+
+.alert--warning {
+  border-color: var(--n64-yellow) !important;
+  background: rgba(255, 204, 0, 0.05) !important;
+}
+
+.alert--danger {
+  border-color: var(--n64-red) !important;
+  background: rgba(204, 0, 0, 0.05) !important;
+}
+
+.alert--success {
+  border-color: var(--n64-green) !important;
+  background: rgba(0, 255, 65, 0.05) !important;
+}
+
+/* ============================================
+   MERMAID DIAGRAMS — GLOWING WIREFRAME
+   ============================================ */
+
+.docusaurus-mermaid-container {
+  background: #0a0a0a;
+  border: 1px solid var(--n64-green);
+  border-radius: 0;
+  padding: 1.5rem;
+  box-shadow: 0 0 20px rgba(0, 255, 65, 0.08);
+  margin: 2rem 0;
+}
+
+/* ============================================
+   LINKS — NEON HOVER
+   ============================================ */
+
+[data-theme='dark'] a {
+  color: var(--n64-green);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+[data-theme='dark'] a:hover {
+  color: var(--n64-yellow);
+  text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+  text-decoration: none;
+}
+
+/* ============================================
+   BLOCKQUOTES — RETRO QUOTE BOX
+   ============================================ */
+
+blockquote {
+  border-left: 4px solid var(--n64-purple) !important;
+  background: rgba(102, 0, 204, 0.05) !important;
+  font-family: 'VT323', monospace;
+  font-size: 1.2rem;
+  font-style: normal;
+  padding: 1rem 1.5rem;
+}
+
+/* ============================================
+   FOOTER — MINIMAL RETRO
+   ============================================ */
+
+.footer {
+  border-top: 3px solid var(--n64-green);
+  background: #050510 !important;
+}
+
+.footer__title {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.75rem;
+  color: var(--n64-green) !important;
+}
+
+.footer__link-item {
+  font-family: 'VT323', monospace;
+  font-size: 1.1rem;
+}
+
+/* ============================================
+   CUSTOM BADGE STYLES
+   ============================================ */
+
+.badge--green {
+  background: var(--n64-green);
+  color: #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 0;
+}
+
+.badge--yellow {
+  background: var(--n64-yellow);
+  color: #000;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 0;
+}
+
+.badge--red {
+  background: var(--n64-red);
+  color: #fff;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 9px;
+  padding: 4px 8px;
+  border-radius: 0;
+}
+
+/* ============================================
+   RESPONSIVE ADJUSTMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.2rem !important;
+  }
+
+  h2 {
+    font-size: 1.1rem !important;
+  }
+
+  .navbar__title {
+    font-size: 11px;
+  }
+}
+
+/* ============================================
+   SCROLLBAR — RETRO STYLE
+   ============================================ */
+
+[data-theme='dark'] ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-track {
+  background: #0a0a14;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb {
+  background: var(--n64-green);
+  border-radius: 0;
+}
+
+[data-theme='dark'] ::-webkit-scrollbar-thumb:hover {
+  background: var(--n64-yellow);
+}
+
+/* ============================================
+   LOADING / TRANSITION EFFECTS
+   ============================================ */
+
+.menu__link,
+.navbar__link,
+a {
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+/* Pixel-art inspired divider */
+hr {
+  border: none;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--n64-green) 0px,
+    var(--n64-green) 8px,
+    transparent 8px,
+    transparent 12px,
+    var(--n64-yellow) 12px,
+    var(--n64-yellow) 20px,
+    transparent 20px,
+    transparent 24px,
+    var(--n64-red) 24px,
+    var(--n64-red) 32px,
+    transparent 32px,
+    transparent 36px,
+    var(--n64-blue) 36px,
+    var(--n64-blue) 44px,
+    transparent 44px,
+    transparent 48px
+  );
+  margin: 2rem 0;
+}
