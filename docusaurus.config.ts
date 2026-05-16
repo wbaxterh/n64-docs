@@ -74,7 +74,7 @@ const config: Config = {
           position: 'left',
         },
         {
-          href: 'https://trickbook.app',
+          href: 'https://thetrickbook.com',
           label: 'TrickBook',
           position: 'right',
         },
@@ -94,7 +94,7 @@ const config: Config = {
         {
           title: 'TrickBook Ecosystem',
           items: [
-            { label: 'TrickBook App', href: 'https://trickbook.app' },
+            { label: 'TrickBook App', href: 'https://thetrickbook.com' },
             { label: 'GitHub', href: 'https://github.com/wbaxterh' },
           ],
         },

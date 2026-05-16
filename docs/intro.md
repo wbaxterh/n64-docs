@@ -16,7 +16,7 @@ sidebar_position: 1
 
 **N64.wasm** is a browser-native N64 emulator that exploits every modern web API that existing emulators ignore. It's not a port of an old codebase with a wrapper — it's a ground-up rearchitecture of the browser emulation experience.
 
-Built as part of the [TrickBook](https://trickbook.app) skateboarding platform to let riders play Tony Hawk's Pro Skater directly in the browser.
+Built as part of the [TrickBook](https://thetrickbook.com) skateboarding platform to let riders play Tony Hawk's Pro Skater directly in the browser.
 
 ---
 

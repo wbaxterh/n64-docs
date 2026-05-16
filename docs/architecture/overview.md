@@ -132,7 +132,7 @@ graph LR
     WORKER --> NPM
     
     NPM --> NEXT[NextJS App<br/>n64.weshuber.com]
-    NPM --> TB[TrickBook Website<br/>trickbook.app/play]
+    NPM --> TB[TrickBook Website<br/>thetrickbook.com/play]
     
     style EMC fill:#ffcc00,color:#000
     style NPM fill:#cc0000,color:#fff

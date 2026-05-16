@@ -101,7 +101,7 @@ A TrickBook profile shows:
 The TrickBook website (`TrickBookWebsite` NextJS app) gets a new route:
 
 ```
-trickbook.app/
+thetrickbook.com/
 ├── /play           ← N64.wasm emulator page
 ├── /play/thps      ← THPS-specific page with leaderboards
 ├── /play/clips     ← User's recorded gameplay clips
@@ -171,7 +171,7 @@ sequenceDiagram
 
 ### URL Format
 ```
-https://trickbook.app/play/state/abc123def456
+https://thetrickbook.com/play/state/abc123def456
                                    └── short ID mapped to save state blob
 ```
 
