@@ -58,24 +58,52 @@ graph TD
 
 ## Quick Stats
 
-| Metric | Current Best (N64Wasm) | N64.wasm Target |
+| Metric | Original N64Wasm | N64.wasm (Current) |
 |--------|----------------------|-----------------|
-| RSP Performance | 1x (scalar) | 2-4x (WASM SIMD) |
-| Thread Count | 1 | 3-4 |
-| Audio Latency | High (main thread) | Near-zero (AudioWorklet) |
-| Integration | iframe only | Native React component |
-| Mobile Controls | Broken (missing buttons) | Customizable + haptics |
-| Save Export | Not possible | Cloud sync + URL sharing |
-| Clip Recording | None | 30-sec DVR |
+| RSP Performance | 1x (scalar) | **2-4x (WASM SIMD — 11,979 SIMD instructions)** |
+| Emscripten | 2.0.7 (2021) | **5.0.7 (2026)** |
+| Integration | iframe only | **Native React component (NextJS)** |
+| Controller Support | Xbox/PS defaults, no C-buttons | **N64 USB adapter + auto-detect wizard** |
+| UI | Bootstrap 4 generic | **Retro terminal theme** |
+| Thread Count | 1 | 1 (threading planned) |
+| Audio Latency | High (main thread) | High (AudioWorklet planned) |
 | License | MIT | MIT (fork) |
+
+---
+
+## Live Demo
+
+| | URL |
+|--|-----|
+| **Emulator (Standalone)** | [localhost:8064](http://localhost:8064) — original UI |
+| **Emulator (NextJS)** | **[play.weshuber.com](https://play.weshuber.com)** — React component |
+| **Documentation** | [n64.weshuber.com](https://n64.weshuber.com) |
 
 ---
 
 ## Project Status
 
-:::info PHASE 1 — IN PROGRESS
-Forking N64Wasm, enabling SIMD, upgrading Emscripten, adding threading.
+:::tip PHASE 1 — COMPLETE
+Forked N64Wasm, enabled WASM SIMD (11,979 instructions), upgraded Emscripten 2.0.7 → 5.0.7, fixed N64 USB controller mapping, added C-button joypad support, retro UI redesign, gamepad auto-detect wizard.
 :::
+
+:::info PHASE 2 — COMPLETE
+NextJS 16 app with `N64Emulator` React component, COOP/COEP headers, deployed to play.weshuber.com via AWS Amplify CI/CD, GamepadStatus component, retro terminal theme.
+:::
+
+:::warning PHASE 3 — UP NEXT
+Social features: clip recording, cloud saves, THPS leaderboards, save state sharing, challenge system.
+:::
+
+---
+
+## Repositories
+
+| Repo | Purpose | Link |
+|------|---------|------|
+| `wbaxterh/n64-wasm` | WASM core (forked from N64Wasm, SIMD-enabled) | [GitHub](https://github.com/wbaxterh/n64-wasm) |
+| `wbaxterh/n64-web` | NextJS app + React emulator component | [GitHub](https://github.com/wbaxterh/n64-web) |
+| `wbaxterh/n64-docs` | This documentation site | [GitHub](https://github.com/wbaxterh/n64-docs) |
 
 ---
 

@@ -99,10 +99,13 @@ This proves the architecture works. We scale it to N64.
 
 | Date | Topic | Status |
 |------|-------|--------|
-| May 2026 | Existing emulator analysis | Complete |
-| May 2026 | WASM SIMD/threading research | Complete |
-| May 2026 | WebGPU feasibility | Complete |
-| May 2026 | Rust/WASM architecture | Complete |
-| June 2026 | SIMD benchmark (fork + enable) | Planned |
+| May 2026 | Existing emulator analysis | **Complete** |
+| May 2026 | WASM SIMD/threading research | **Complete** |
+| May 2026 | WebGPU feasibility | **Complete** |
+| May 2026 | Rust/WASM architecture | **Complete** |
+| May 2026 | SIMD implementation + build | **Complete** — 11,979 SIMD instructions |
+| May 2026 | NextJS React component | **Complete** — deployed to play.weshuber.com |
+| May 2026 | Gamepad auto-detect wizard | **Complete** |
+| June 2026 | SIMD benchmarks (quantify gains) | Planned |
 | June 2026 | Threading prototype | Planned |
 | July 2026 | AudioWorklet integration | Planned |
