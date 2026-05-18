@@ -104,7 +104,7 @@ const config: Config = {
     prism: {
       theme: prismThemes.dracula,
       darkTheme: prismThemes.dracula,
-      additionalLanguages: ['rust', 'toml', 'bash'],
+      additionalLanguages: ['rust', 'toml', 'bash', 'python', 'c'],
     },
     mermaid: {
       theme: { light: 'dark', dark: 'dark' },

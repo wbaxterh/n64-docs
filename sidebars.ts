@@ -33,6 +33,19 @@ const sidebars: SidebarsConfig = {
       items: [
         'integration/nextjs',
         'integration/trickbook',
+        'integration/game-library',
+      ],
+    },
+    {
+      type: 'category',
+      label: 'ROM Modding',
+      items: [
+        'rom-modding/overview',
+        'rom-modding/extraction',
+        'rom-modding/modeling',
+        'rom-modding/conversion',
+        'rom-modding/injection',
+        'rom-modding/tools',
       ],
     },
   ],
